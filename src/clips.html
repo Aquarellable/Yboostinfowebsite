@@ -1,0 +1,16 @@
+<section class="clips">
+  <div class="clips-header">
+    <h2>Les Clips</h2>
+    <div class="recherche-container">
+      <form action="/clips" method="GET">
+        <input type="text" name="artiste" placeholder="Chercher un titre...">
+        <button type="submit">Rechercher</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="carousel-wrapper">
+    <div class="clips-carousel" id="carousel">
+        ${videosHTML || '<p style="color:white; text-align:center; width:100%;">Aucune vidéo trouvée pour cette recherche.</p>'}
+    </div>
+  </div> </section>

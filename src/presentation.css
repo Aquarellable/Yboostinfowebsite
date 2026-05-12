@@ -1,0 +1,92 @@
+/* ── PAGE ENTIÈRE ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  height: 100vh;
+}
+
+/* ── FOND IMAGE ── */
+.fond {
+  background-image: url('beaaccueil.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── OVERLAY SOMBRE ── */
+.fond::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* ── CONTENU ── */
+.contenu {
+  position: relative;
+  text-align: center;
+  color: #f5e6d3;
+  max-width: 700px;
+  padding: 40px;
+}
+
+h1 {
+  font-size: 60px;
+  color: #c9a84c;
+  letter-spacing: 8px;
+}
+
+.description {
+  font-size: 18px;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* ── SÉPARATEUR ── */
+.separateur {
+  width: 100px;
+  height: 2px;
+  background-color: #c9a84c;
+  margin: 30px auto;
+}
+
+h2 {
+  font-size: 24px;
+  color: #c9a84c;
+  margin-bottom: 15px;
+}
+
+.presentation {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ── BOUTON ── */
+.bouton {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 40px;
+  border: 2px solid #c9a84c;
+  color: #c9a84c;
+  text-decoration: none;
+  font-size: 16px;
+  letter-spacing: 3px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.bouton:hover {
+  background-color: #c9a84c;
+  color: #1a0a0a;
+}
