@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bea Duarte - Accueil</title>
+    <link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+
+    <!-- MENU -->
+    <nav>
+        <div class="logo">Bea Duarte</div>
+        <ul>
+            <li><a href="/accueil">Accueil</a></li>
+            <li><a href="/clips">Clips</a></li>
+            <li><a href="/traductions">Traductions</a></li>
+            <li><a href="/login" class="deconnexion">Se déconnecter</a></li>
+        </ul>
+    </nav>
+
+    <!-- BIOGRAPHIE -->
+    <section class="biographie">
+        <div class="bio-image">
+            <!-- Utilisation de bealogin.jpg comme dans ton code source -->
+            <img src="bealogin.jpg" alt="Bea Duarte">
+        </div>
+
+        <div class="bio-texte">
+            <h2>Qui est Bea Duarte ?</h2>
+            <p>
+                Beatriz Duarte Leme, connue sous le nom de Bea Duarte, 
+                est une chanteuse et compositrice brésilienne née le 30 avril 1997 
+                à São Bernardo do Campo, au Brésil.
+            </p>
+            <p>
+                Chanteuse et compositrice, elle mêle pop, indie et théâtre dans son univers. 
+                Son premier album <em>Commedia D'arte</em> sorti en 2025 l'a propulsée 
+                sur la scène musicale internationale.
+            </p>
+            <p>
+                Autodidacte et authentique, Bea Duarte est reconnue pour 
+                ses textes introspectifs, son univers original et sa voix puissante qui touche.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION SORTIES DYNAMIQUE -->
+    <section class="sorties">
+        <h2>Dernières sorties</h2>
+        <div id="conteneur-sorties" class="sorties-grille">
+            <p>Chargement des clips...</p>
+        </div>
+    </section>
+
+    <script>
+        async function chargerDernieresSorties() {
+            const conteneur = document.getElementById('conteneur-sorties');
+            
+            try {
+                // Appel vers ta route API Node.js
+                const response = await fetch('/dernieres-sorties');
+                const sorties = await response.json();
+
+                if (sorties.erreur) {
+                    throw new Error(sorties.erreur);
+                }
+
+                // Vérification si des données existent
+                if (!sorties || sorties.length === 0) {
+                    conteneur.innerHTML = "<p>Aucune sortie trouvée.</p>";
+                    return;
+                }
+
+                // Génération des cartes avec les classes de ton CSS
+                conteneur.innerHTML = sorties.map(video => `
+                    <div class="sortie-carte">
+                        <a href="https://www.youtube.com/watch?v=${video.id}" target="_blank" style="text-decoration: none; color: inherit;">
+                            <img src="${video.thumbnail}" alt="${video.titre}">
+                            <h3>${video.titre}</h3>
+                            <p>Année : ${video.date}</p>
+                        </a>
+                    </div>
+                `).join('');
+
+            } catch (error) {
+                console.error("Erreur de récupération :", error);
+                conteneur.innerHTML = "<p style='color: #c9a84c;'>Erreur de chargement des clips. Vérifiez la configuration du serveur.</p>";
+            }
+        }
+
+        // Exécution au chargement de la page
+        window.onload = chargerDernieresSorties;
+    </script>
+
+</body>
+</html>

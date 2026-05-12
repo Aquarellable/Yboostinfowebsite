@@ -1,0 +1,222 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a0a0a;
+  color: #f5e6d3;
+  font-family: Georgia, serif;
+}
+
+/* ── MENU ── */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 1px solid #c9a84c;
+}
+
+.logo {
+  font-size: 24px;
+  color: #c9a84c;
+  letter-spacing: 4px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #f5e6d3;
+  text-decoration: none;
+  font-size: 16px;
+  letter-spacing: 2px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #c9a84c;
+}
+
+.deconnexion {
+  color: #8b1a1a !important;
+}
+
+/* ── BIOGRAPHIE ── */
+.biographie {
+  display: flex;
+  gap: 60px;
+  padding: 80px 100px;
+  align-items: center;
+}
+
+.bio-image img {
+  width: 400px;
+  height: 500px;
+  object-fit: cover;
+  border: 2px solid #c9a84c;
+  border-radius: 8px;
+}
+
+.bio-texte h2 {
+  font-size: 36px;
+  color: #c9a84c;
+  margin-bottom: 30px;
+  letter-spacing: 3px;
+}
+
+.bio-texte p {
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  color: #f5e6d3;
+}
+
+/* ── SORTIES ── */
+.sorties {
+  padding: 60px 100px;
+  border-top: 1px solid #c9a84c;
+}
+
+.sorties h2 {
+  font-size: 32px;
+  color: #c9a84c;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sorties-grille {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.sortie-carte {
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.sortie-carte:hover {
+  transform: translateY(-10px);
+}
+
+.sortie-carte img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border: 2px solid #c9a84c;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.sortie-carte h3 {
+  color: #c9a84c;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.sortie-carte p {
+  color: #f5e6d3;
+  font-size: 14px;
+}
+/* --- SECTION CLIPS AMÉLIORÉE --- */
+
+.clips {
+    padding: 40px 0; /* On enlève le padding latéral pour le carrousel plein écran */
+    overflow: hidden;
+}
+
+.clips-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px 20px 50px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+.clips-header h2 span {
+    color: #f5e6d3;
+    font-style: italic;
+}
+
+/* --- CARROUSEL --- */
+
+.carousel-container-global {
+    position: relative;
+    padding: 0 80px; /* Espace pour les flèches */
+}
+
+.carousel-wrapper {
+    overflow: hidden; /* Important : cache ce qui dépasse du conteneur central */
+}
+
+.clips-carousel {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory; /* Aimantage des vidéos */
+    scrollbar-width: none; /* Cache la scrollbar sur Firefox */
+    padding-bottom: 10px;
+}
+
+.clips-carousel::-webkit-scrollbar {
+    display: none; /* Cache la scrollbar sur Chrome/Safari */
+}
+
+.clip-carte {
+    flex: 0 0 85%; /* CONTRADICTION : 85% au lieu de 100% pour voir la suite */
+    scroll-snap-align: center;
+    background: #2a1a1a;
+    border-radius: 15px;
+    border: 1px solid #c9a84c;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+
+.clip-carte iframe {
+    width: 100%;
+    height: 450px; /* Plus grand pour l'effet "Focus" */
+    border-radius: 10px;
+    border: none;
+}
+
+.clip-info h3 {
+    margin-top: 15px;
+    color: #c9a84c;
+    font-size: 20px;
+}
+
+/* --- BOUTONS NAVIGATION --- */
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #c9a84c;
+    color: #1a0a0a;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: #f5e6d3;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }

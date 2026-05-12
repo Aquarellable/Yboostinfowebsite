@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bea Duarte - Paroles & Traductions</title>
+    <!-- Chargement des styles -->
+    <link rel="stylesheet" href="accueil.css">
+    <link rel="stylesheet" href="traductions.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">Bea Duarte</div>
+        <ul>
+            <li><a href="/accueil">Accueil</a></li>
+            <li><a href="/clips">Clips</a></li>
+            <li><a href="/traductions">Traductions</a></li>
+            <li><a href="/login" class="deconnexion">Se déconnecter</a></li>
+        </ul>
+    </nav>
+
+    <div class="trad-container">
+        <aside class="playlist" id="liste-musiques">
+            <!-- La liste des titres sera générée ici par le JS -->
+        </aside>
+
+        <main class="contenu-trad" id="zone-affichage">
+            <div class="empty-state">
+                <h2> Paroles & Traductions</h2>
+                <p>Sélectionnez un titre à gauche pour afficher les paroles originales et leur traduction.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const musiques = [
+            { 
+                titre: "Mar", 
+                portugais: "Eles adoram falar como eu deveria agir\nEles adoram julgar o que eu deveria sentir\nMas eles aqui no meu lugar fariam muito pior\nSó um dia Vivendo no meu lugar\nEles não iam aguentar, aguentar, aguentar *2\n' 
+                francais: "Ils aiment parler sur comment je devrais agir\nils aiment juger ce que je devrais sentir\n Mais s'ils étaient à ma place ils feraient bien pire\nJuste un jour vivre à ma place\nIls ne pouvaient pas le supporter supporter, supporter." 
+            },
+            { 
+                titre: "Lilith", 
+                portugais: "Mulher\nOlha no meu olho\nEu sei tu tá cansada de escutar\nAs regras que regem isso tudo\nMas elas foram feitas pra agradar\nAqueles que são descendentes de Adão\nMas escuta a voz que fala no teu coração\nMulher tu gera vida muito antes\nDe qualquer barro aprender a caminhar", 
+                francais: "Femme\nRegarde-moi dans les yeux\nJe sais que tu en as assez d'entendre\nLes règles qui régissent tout cela\nMais elles ont été faites pour plaire\nÀ ceux qui sont les descendants d'Adam\nMais écoute la voix qui parle dans ton cœur\nFemme, tu donnes la vie\nDe qualquer barro aprender a caminhar\n" 
+            }
+        ];
+
+        const listeBox = document.getElementById('liste-musiques');
+        const zoneAffichage = document.getElementById('zone-affichage');
+
+        musiques.forEach((m, index) => {
+            const div = document.createElement('div');
+            div.className = 'musique-item';
+            div.innerText = m.titre;
+            div.onclick = () => {
+                document.querySelectorAll('.musique-item').forEach(item => item.classList.remove('active'));
+                div.classList.add('active');
+                afficherTraduction(index);
+            };
+            listeBox.appendChild(div);
+        });
+
+        function afficherTraduction(index) {
+            const m = musiques[index];
+            zoneAffichage.innerHTML = `
+                <div class="paroles-header">
+                    <h2>${m.titre}</h2>
+                </div>
+                <div class="paroles-grid">
+                    <div class="colonne-paroles">
+                        <div class="langue-titre">Português (PT)</div>
+                        <pre>${m.portugais}</pre>
+                    </div>
+                    <div class="colonne-paroles">
+                        <div class="langue-titre">Français (FR)</div>
+                        <pre>${m.francais}</pre>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
